@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fitnology — Em breve</title>
+<meta name="description" content="Estamos produzindo a maior plataforma de Fit do Brasil." />
+<meta name="theme-color" content="#0D0E15" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fitnology — Em breve" />
+<meta property="og:description" content="Estamos produzindo a maior plataforma de Fit do Brasil." />
+<meta property="og:image" content="media/logoreal-og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Fitnology — Em breve" />
+<meta name="twitter:description" content="Estamos produzindo a maior plataforma de Fit do Brasil." />
+<meta name="twitter:image" content="media/logoreal-og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0D0E15;
+    --bg-soft: #12131d;
+    --text: #ffffff;
+    --text-dim: #9a9db2;
+    --text-faint: #5d6076;
+    --c1: #FF007F;
+    --c2: #7000FF;
+    --c3: #00D2FF;
+    --c4: #FF5500;
+    --c5: #FFAA00;
+    --neon: linear-gradient(135deg, #FF007F, #7000FF, #00D2FF, #FF5500, #FFAA00);
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-bd: rgba(255, 255, 255, 0.07);
+    --glass-blur: blur(16px);
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bg-glow {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    max-width: 700px;
+    max-height: 700px;
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.45;
+    will-change: transform;
+  }
+  .bg-glow--1 { top: -10%; left: -6%; background: radial-gradient(circle at center, rgba(255, 0, 127, 0.3), transparent 62%); animation: float1 22s ease-in-out infinite; }
+  .bg-glow--2 { bottom: -12%; right: -8%; background: radial-gradient(circle at center, rgba(0, 210, 255, 0.25), transparent 62%); animation: float2 26s ease-in-out infinite; }
+  .bg-glow--3 { top: 40%; left: 50%; transform: translateX(-50%); background: radial-gradient(circle at center, rgba(112, 0, 255, 0.2), transparent 62%); animation: float3 30s ease-in-out infinite; width: 80vw; height: 80vw; max-width: 900px; max-height: 900px; }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 80%);
+  }
+  .bg-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #energy { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  .brand-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .brand-icon img { width: 72px; height: 72px; border-radius: 50%; }
+  .brand-icon::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 0, 127, 0.5), transparent 70%);
+    animation: pulseGlow 3.2s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c3);
+    background: rgba(0, 210, 255, 0.07);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    margin-bottom: 18px;
+    background: linear-gradient(110deg, #FF007F, #7000FF, #00D2FF, #FF5500, #FFAA00, #FF007F);
+    background-size: 200% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 10s ease-in-out infinite alternate;
+  }
+
+  .sub {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+  .sub strong {
+    background: var(--neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto 28px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .progress-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .progress-bar i {
+    display: block;
+    height: 100%;
+    width: 68%;
+    border-radius: 999px;
+    background: var(--neon);
+    background-size: 200% 100%;
+    animation: shimmer 10s ease-in-out infinite alternate;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    color: var(--text);
+    background: var(--glass-bg);
+    border-color: var(--glass-bd);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    text-decoration: none;
+  }
+  .btn:hover { border-color: rgba(255, 255, 255, 0.25); transform: translateY(-2px); }
+  .btn-primary {
+    position: relative;
+    padding: 14px 28px;
+    color: #fff;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(110deg, #FF007F, #7000FF, #00D2FF, #FF5500, #FFAA00, #FF007F);
+    background-size: 200% 100%;
+    background-position: 0 0;
+    animation: shimmer 10s ease-in-out infinite alternate;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.015); }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--glass-bd);
+    background: var(--glass-bg);
+    color: var(--text-dim);
+    transition: border-color 0.25s, color 0.25s, transform 0.25s;
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--c3); color: var(--text); transform: translateY(-2px); }
+  .social-link svg { width: 18px; height: 18px; }
+
+  .footer-note {
+    margin-top: 28px;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+
+  @keyframes shimmer { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
+  @keyframes pulseGlow { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+  @keyframes float1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(60px, 40px); } }
+  @keyframes float2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-50px, 50px); } }
+  @keyframes float3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, -40px); } }
+
+  @media (max-width: 640px) {
+    .brand-icon { width: 56px; height: 56px; margin-bottom: 18px; }
+    .brand-icon img { width: 56px; height: 56px; }
+    .brand-icon::after { inset: -4px; }
+    .btn { width: 100%; }
+    .actions { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <canvas id="energy"></canvas>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<div class="content">
+  <div class="brand-icon">
+    <img src="./media/logoreal.png" alt="Fitnology" width="72" height="72" />
+  </div>
+
+  <div class="eyebrow">
+    <svg viewBox="0 0 36 25" width="16" height="11" style="display:block">
+      <rect width="36" height="25" fill="#009739"/>
+      <polygon points="18,2 32,12.5 18,23 4,12.5" fill="#FEDD00"/>
+      <circle cx="18" cy="12.5" r="7" fill="#002776"/>
+      <path d="M11.5 12.5 L24.5 12.5" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="18" cy="9" r="1.5" fill="#fff"/>
+    </svg>
+    Em desenvolvimento
+  </div>
+
+  <h1>EM BREVE</h1>
+
+  <p class="sub">
+    Estamos produzindo a <strong>maior plataforma de Fit do Brasil</strong>.<br />
+    Treino periodizado, esportes, hidratação inteligente e análise de shape com IA.
+  </p>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Produção</span>
+      <span>68%</span>
+    </div>
+    <div class="progress-bar"><i></i></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">🔔 Me avise quando lançar</a>
+    <a class="btn" href="index.html">Voltar ao início</a>
+  </div>
+
+  <div class="social-links">
+    <a class="social-link" href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+    </a>
+    <a class="social-link" href="#" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58Z"/><path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z"/></svg>
+    </a>
+    <a class="social-link" href="#" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+    </a>
+  </div>
+
+  <p class="footer-note">© 2026 Fitnology</p>
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canvas = document.getElementById('energy');
+    if (!canvas || reduce) return;
+    var ctx = canvas.getContext('2d');
+    var w, h, dpr, strands, docH, ticking = false;
+    var COLORS = ['#FF007F', '#7000FF', '#00D2FF', '#FF5500', '#FFAA00'];
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, h + 1);
+      var count = w < 700 ? 5 : 9;
+      strands = [];
+      for (var i = 0; i < count; i++) {
+        strands.push({
+          baseX: (i + 0.5) / count * w + rand(-26, 26),
+          amp: rand(28, 86), freq: rand(1.3, 2.5),
+          phase: rand(0, Math.PI * 2),
+          color: COLORS[i % COLORS.length],
+          color2: COLORS[(i + 2) % COLORS.length]
+        });
+      }
+    }
+
+    function draw() {
+      ticking = false;
+      var scrollY = window.scrollY || window.pageYOffset;
+      var maxScroll = Math.max(1, docH - h);
+      var progress = Math.min(1, scrollY / maxScroll);
+      var seg = 26;
+      ctx.clearRect(0, 0, w, h);
+
+      for (var s = 0; s < strands.length; s++) {
+        var st = strands[s], j, t, x, y;
+        ctx.beginPath();
+        for (j = 0; j <= seg; j++) {
+          t = j / seg;
+          x = st.baseX + Math.sin(t * Math.PI * 2 * st.freq + st.phase) * st.amp;
+          y = t * docH - scrollY;
+          j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        var grad = ctx.createLinearGradient(st.baseX - 90, 0, st.baseX + 90, h);
+        grad.addColorStop(0, st.color);
+        grad.addColorStop(1, st.color2);
+        var upto = Math.max(1, Math.floor(seg * progress));
+        var hx = st.baseX, hy = -scrollY;
+        ctx.beginPath();
+        for (j = 0; j <= upto; j++) {
+          t = j / seg;
+          x = st.baseX + Math.sin(t * Math.PI * 2 * st.freq + st.phase) * st.amp;
+          y = t * docH - scrollY;
+          j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          hx = x; hy = y;
+        }
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(hx, hy, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = st.color;
+        ctx.shadowColor = st.color;
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+
+    build();
+    draw();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', function () { build(); draw(); }, { passive: true });
+    window.addEventListener('load', function () { build(); draw(); });
+  })();
+</script>
+</body>
+</html>
